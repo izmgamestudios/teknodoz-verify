@@ -57,18 +57,41 @@ def extract_pixel_embeddings(video_paths, T=24, window_sec=2.0):
             print(f"Error decoding clip: {e}")
     return torch.stack(outs, dim=0)
 
-def extract_dinov2_embeddings(video_paths, device=None, T=24, window_sec=2.0):
+def extract_dinov2_embeddings(video_paths, device=None, T=24, window_sec=2.0, return_indices=False):
+    """Encode each video's clip with DINOv2.
+
+    Returns Z with shape [N, T, D], one row per successfully decoded video.
+
+    Modified by izmgamestudios (Teknodoz Verify), 2026: the original skipped
+    videos that failed to decode without telling the caller, so with any
+    failure the rows of Z no longer lined up with `video_paths` and callers
+    paired features with the wrong labels. Now:
+      - return_indices=True  -> returns (Z, valid_indices); Z is None when
+        nothing decoded. Callers must use valid_indices to pick paths/labels.
+      - return_indices=False -> raises ValueError if any video failed, instead
+        of returning silently misaligned rows.
+    """
     device = device or torch.device("cpu")
     model = dinov2.to(device)
-    
+
     outs = []
+    valid_indices = []
     for i, p in enumerate(video_paths):
         try:
             clip = decode_clip(p, T=T, window_sec=window_sec)
             preprocess_clip = preprocess(clip)
             outs.append(preprocess_clip)
+            valid_indices.append(i)
         except Exception as e:
-            print(f"Error decoding clip: {e}")
+            print(f"Error decoding clip {p}: {e}")
+
+    failed = len(video_paths) - len(valid_indices)
+    if not return_indices and failed:
+        raise ValueError(f"{failed} of {len(video_paths)} video(s) could not be decoded")
+    if not outs:
+        if return_indices:
+            return None, []
+        raise ValueError("No videos to encode")
 
     batch = torch.cat(outs, dim=0).to(device)
     with torch.no_grad():
@@ -78,6 +101,8 @@ def extract_dinov2_embeddings(video_paths, device=None, T=24, window_sec=2.0):
         tokens = torch.cat([cls, patches], dim=1)
         Z_flat = tokens.flatten(1)
         Z = Z_flat.view(len(outs), outs[0].shape[0], -1)
+        if return_indices:
+            return Z, valid_indices
         return Z
 
 def compute_temporal_geometry(Z):

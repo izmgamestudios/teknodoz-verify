@@ -63,12 +63,16 @@ User ──► github.io/teknodoz-verify/?url=<video>
 "model weights not found" message. Train them on a GPU machine:
 
 ```bash
-cd restrav/DATA                         # the data scripts use paths relative to DATA/
+cd restrav/DATA                         # the download script uses paths relative to DATA/
 python download_training_data.py        # REAL: VSC list, FAKE: VidProM
-python extract_training_features.py     # → DATA/training_features.h5 (set device and batch_size first)
+RESTRAV_DEVICE=cuda RESTRAV_BATCH_SIZE=16 python extract_training_features.py
+                                        # → DATA/training_features.h5 (+ DATA/failed_videos.txt)
 cd ..
 python train.py                         # → model.pt, mean.npy, std.npy, best_tau.npy
 ```
+
+`RESTRAV_BATCH_SIZE` counts videos; each one sends 24 frames through DINOv2, so 16 means 384 images per forward pass.
+Lower it if you run out of GPU memory. Videos that cannot be decoded are skipped and listed in `failed_videos.txt`.
 
 Install `requirements.txt` from the repo root first (torch 2.9 + torchcodec 0.9 + `h5py scikit-learn pandas tqdm requests`).
 
