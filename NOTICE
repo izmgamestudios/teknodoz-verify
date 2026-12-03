@@ -1,0 +1,13 @@
+Teknodoz Verify
+Copyright (c) 2026 izmgamestudios
+
+This product includes software from ReStraV
+("AI-Generated Video Detection via Perceptual Straightening", NeurIPS 2025)
+https://github.com/ChristianInterno/ReStraV  (upstream commit c51ee52)
+Licensed under the Apache License, Version 2.0 — see restrav/LICENSE.
+
+The contents of restrav/ are an unmodified copy of that upstream code
+(the upstream assets/file placeholder is omitted). Everything outside
+restrav/ is original Teknodoz code licensed under the MIT License (see LICENSE).
+
+The detector uses DINOv2 (Meta AI, Apache-2.0), downloaded at runtime via torch.hub.
