@@ -1,0 +1,9 @@
+# Runtime deps for the Hugging Face Space (gradio itself comes from sdk_version in README.md).
+# torchcodec 0.9 is built against torch 2.9; upstream pins torch 2.5.1, which does not match.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.9.1
+torchvision==0.24.1
+torchcodec==0.9.1
+numpy>=1.26,<3
+huggingface_hub>=0.29
+yt-dlp>=2025.12.8

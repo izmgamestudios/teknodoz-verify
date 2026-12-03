@@ -155,3 +155,20 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# --- Python / ML (Teknodoz Verify) ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.gradio/
+flagged/
+# Training data & generated artifacts (never commit datasets)
+restrav/DATA/TRAINING_DATA/
+restrav/DATA/*.h5
+restrav/test_predictions_all.csv
+# Model weights: publish to Hugging Face Hub, not git
+*.pt
+*.npy
+weights/
