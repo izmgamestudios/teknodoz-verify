@@ -172,3 +172,4 @@ restrav/test_predictions_all.csv
 *.pt
 *.npy
 weights/
+restrav/DATA/failed_videos.txt

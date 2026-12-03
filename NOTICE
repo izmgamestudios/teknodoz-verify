@@ -6,8 +6,17 @@ This product includes software from ReStraV
 https://github.com/ChristianInterno/ReStraV  (upstream commit c51ee52)
 Licensed under the Apache License, Version 2.0 — see restrav/LICENSE.
 
-The contents of restrav/ are an unmodified copy of that upstream code
-(the upstream assets/file placeholder is omitted). Everything outside
+The contents of restrav/ are a copy of that upstream code (the upstream
+assets/file placeholder is omitted), with these modifications by
+izmgamestudios, each marked in the file itself:
+  - restrav/dinov2_features.py: extract_dinov2_embeddings reports which
+    videos decoded (return_indices) and no longer returns rows that are
+    misaligned with its input.
+  - restrav/DATA/extract_training_features.py: features stay paired with
+    their labels when videos fail to decode, no zero-filled rows for failed
+    videos, failed-video log, cwd-independent paths, device/batch size
+    configurable via environment variables.
+Modified files remain under the Apache License 2.0. Everything outside
 restrav/ is original Teknodoz code licensed under the MIT License (see LICENSE).
 
 The detector uses DINOv2 (Meta AI, Apache-2.0), downloaded at runtime via torch.hub.
