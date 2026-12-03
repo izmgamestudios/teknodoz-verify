@@ -41,6 +41,7 @@ CSS = """
 .tdz-bar {height: 10px; border-radius: 6px; background: #e5e7eb; overflow: hidden; margin: 12px 0;}
 .tdz-bar > div {height: 100%; background: var(--tdz-color);}
 .tdz-muted {opacity: .7; font-size: .85rem;}
+.tdz-card a {overflow-wrap: anywhere;}
 """
 
 
@@ -50,9 +51,8 @@ def render_verdict(verdict: Verdict, source_url: str | None) -> str:
     if source_url:
         share_link = f"{SHARE_BASE_URL}?url={quote(source_url, safe='')}"
         share = (
-            f'<p class="tdz-muted">Paylaşılabilir doğrulama linki: '
-            f'<a href="{html.escape(share_link, quote=True)}" target="_blank" rel="noopener">'
-            f"{html.escape(share_link)}</a></p>"
+            f'<p class="tdz-muted tdz-share">🔗 <a href="{html.escape(share_link, quote=True)}" '
+            f'target="_blank" rel="noopener">Bu doğrulamayı paylaş</a></p>'
         )
     return f"""
 <div class="tdz-card" style="--tdz-color:{color}">
